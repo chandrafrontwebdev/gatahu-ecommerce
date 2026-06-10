@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #03080a;
+            color: #fff;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .navigation a {
+            position: relative;
+            font-size: 18px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 40px;
+            transition: color 0.3s;
+        }
+        
+        .navigation a:hover {
+            color: #c3a279;
+        }
+
+        .navigation a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 3px;
+            background: #c3a279;
+            border-radius: 5px;
+            transform-origin: right;
+            transform: scaleX(0);
+            transition: transform .5s;
+        }
+
+        .navigation a:hover::after,
+        .navigation a.active::after {
+            transform-origin: left;
+            transform: scaleX(1);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .hamburger div {
+            width: 30px;
+            height: 3px;
+            background-color: white;
+            margin: 6px 0;
+            transition: 0.4s;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 900px; 
+            padding: 20px;
+            margin: 150px auto 50px; 
+        }
+
+        .container h2 {
+            width: 100%;
+            color: #45f3ff;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .container .row100 {
+            position: relative;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+        }
+
+        .container .row100 .col {
+            position: relative;
+            width: 100%;
+            padding: 0 10px;
+            margin: 30px 0 10px;
+            transition: 0.5s;
+        }
+
+        .container .row100 .inputBox {
+            position: relative;
+            width: 100%;
+            height: 40px;
+            color: #45f3ff;
+        }
+
+        .container .row100 .inputBox input,
+        .container .row100 .inputBox.textarea textarea {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            box-shadow: none;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            padding: 0 10px;
+            z-index: 1;
+            color: #fff;
+        }
+
+        .container .row100 .inputBox .text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            line-height: 40px;
+            font-size: 18px;
+            padding: 0 10px;
+            display: block;
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .container .row100 .inputBox input:focus + .text,
+        .container .row100 .inputBox input:valid + .text,
+        .container .row100 .inputBox textarea:focus + .text,
+        .container .row100 .inputBox textarea:valid + .text {
+            top: -35px;
+            left: -10px;
+        }
+
+        .container .row100 .inputBox .line {
+            position: absolute;
+            bottom: 0;
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #45f3ff;
+            transition: 0.5s;
+            border-radius: 2px;
+            pointer-events: none;
+        }
+
+        .container .row100 .inputBox input:focus ~ .line,
+        .container .row100 .inputBox input:valid ~ .line,
+        .container .row100 .inputBox textarea:focus ~ .line,
+        .container .row100 .inputBox textarea:valid ~ .line {
+            height: 100%;
+        }
+
+        .container .row100 .inputBox.textarea {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            padding: 10px 0;
+        }
+
+        .container .row100 .inputBox.textarea textarea {
+            height: 100%;
+            resize: none;
+        }
+
+        input[type="submit"] {
+            border: none;
+            padding: 10px 40px;
+            cursor: pointer;
+            outline: none;
+            background: #45f3ff;
+            color: #000;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+        
+        input[type="submit"]:hover {
+            background: #1fbdc9;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block; 
+            }
+
+            .navigation {
+                position: fixed;
+                top: 0;
+                right: -100%; 
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(26, 26, 26, 0.95);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.5s ease-in-out;
+            }
+
+            .navigation.active {
+                right: 0; 
+            }
+            
+            .navigation a {
+                margin: 20px 0;
+                font-size: 24px;
+            }
+
+            .hamburger.toggle .bar1 {
+                transform: rotate(-45deg) translate(-7px, 7px);
+            }
+            .hamburger.toggle .bar2 {
+                opacity: 0;
+            }
+            .hamburger.toggle .bar3 {
+                transform: rotate(45deg) translate(-7px, -7px);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <a href="#" class="logo"><img src="4logo.png" alt="Logo"></a>
+        <nav class="navigation">
+            <a href="menu.html">Menu</a>
+            <a href="tentang.html">Tentang Kami</a>
+            <a href="tkontak.html" class="active">Kontak</a>
+            <a href="game.html">Game</a>
+        </nav>
+        <div class="hamburger">
+            <div class="bar1"></div>
+            <div class="bar2"></div>
+            <div class="bar3"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <form action="https://formspree.io/f/mjkarpob" method="POST">
+            <h2>Hubungi Kami</h2>
+            <div class="row100">
+                <div class="col">
+                    <div class="inputBox">
+                        <input type="text" name="firstName" required="required">
+                        <span class="text">Nama Depan</span>
+                        <span class="line"></span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="inputBox">
+                        <input type="text" name="lastName" required="required">
+                        <span class="text">Nama Belakang</span>
+                        <span class="line"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row100">
+                <div class="col">
+                    <div class="inputBox">
+                        <input type="email" name="email" required="required">
+                        <span class="text">Email</span>
+                        <span class="line"></span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="inputBox">
+                        <input type="text" name="mobile" required="required">
+                        <span class="text">Telepon</span>
+                        <span class="line"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row100">
+                <div class="col">
+                    <div class="inputBox textarea">
+                        <textarea name="message" required="required"></textarea>
+                        <span class="text">Ketik pesan Anda di sini...</span>
+                        <span class="line"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row100">
+                <div class="col">
+                    <input type="submit" value="Kirim">
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.navigation');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('toggle');
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

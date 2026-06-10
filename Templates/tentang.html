@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - GaTahu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #03080a url(https://i.imgur.com/xNhLRsL.png) top center repeat-x;
+            background-attachment: fixed;
+            color: #fff;
+            overflow-x: hidden; 
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%; 
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1001; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .navigation a {
+            position: relative;
+            font-size: 18px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 40px;
+            transition: color 0.3s;
+        }
+        
+        .navigation a:hover {
+            color: #c3a279;
+        }
+
+        .navigation a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 3px;
+            background: #c3a279;
+            border-radius: 5px;
+            transform-origin: right;
+            transform: scaleX(0);
+            transition: transform .5s;
+        }
+
+        .navigation a:hover::after,
+        .navigation a.active::after {
+            transform-origin: left;
+            transform: scaleX(1);
+        }
+
+        .hamburger {
+            display: none; 
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .hamburger div {
+            width: 30px;
+            height: 3px;
+            background-color: white;
+            margin: 6px 0;
+            transition: 0.4s;
+        }
+        
+        .topwrap1 {
+            color: #777;
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 1px rgba(255, 255, 255, 0.4) inset, 0 0 5px rgba(0, 0, 0, 0.5);
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            text-align: center;
+        }
+
+        .plane, .plane2 {
+            position: absolute; 
+            top: 15%;
+            left: 0;
+            width: 100%;
+            background-repeat: no-repeat;
+            background-position: center center;
+            height: 145px;
+        }
+        
+        .plane {
+            background-image: url(https://i.imgur.com/Wfy62jo.png);
+            z-index: 99;
+            animation: bgscroll2 3000s infinite linear, spaceboots 1.3s infinite linear;
+            transform-origin: 50% 50%;
+        }
+
+        .plane2 {
+            background-image: url(https://i.imgur.com/wkcwToa.png);
+            z-index: 98;
+            margin-top: -80px;
+            animation: bgscroll2 3500s infinite linear;
+        }
+
+        .overlay-text {
+            position: relative;
+            width: 90%;
+            max-width: 800px; 
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            z-index: 100;
+        }
+        .overlay-text h1 { 
+            font-size: clamp(3rem, 15vw, 7rem);
+            margin: 0;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+        .overlay-text p { 
+            font-size: clamp(1rem, 4vw, 1.5rem); 
+            margin-top: 10px;
+        }
+
+        .falling-photo {
+            position: absolute;
+            top: 25%; 
+            left: 50%;
+            width: 80px; 
+            height: 80px;
+            border-radius: 50%; 
+            border: 3px solid white;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            opacity: 0; 
+            z-index: 99;
+            animation: fallFromPlane 10s linear infinite; 
+        }
+
+        .photo1 { animation-delay: 0s; }
+        .photo2 { animation-delay: 2.5s; }
+        .photo3 { animation-delay: 5s; }
+        .photo4 { animation-delay: 7.5s; }
+        
+        @keyframes bgscroll2 { from {background-position: 0 0;} to {background-position: 9999px 0;} }
+        @keyframes spaceboots {
+            0% { transform: translate(0px, 0px) rotate(0deg); } 10% { transform: translate(0px, 0px) rotate(1deg); } 20% { transform: translate(0px, 0px) rotate(1deg); } 30% { transform: translate(0px, 0px) rotate(0deg); } 40% { transform: translate(0px, 0px) rotate(1deg); } 50% { transform: translate(0px, 0px) rotate(-1deg); } 60% { transform: translate(0px, 0px) rotate(0deg); } 70% { transform: translate(0px, 0px) rotate(0deg); } 80% { transform: translate(0px, 0px) rotate(0deg); } 90% { transform: translate(0px, 0px) rotate(0deg); } 100% { transform: translate(0px, 0px) rotate(-1deg); }
+        }
+        @keyframes fallFromPlane {
+            0% { transform: translate(-50%, -50%) scale(1.1); opacity: 0; }
+            10% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+            100% { transform: translate(-10vw, 100vh) scale(0.2) rotate(480deg); opacity: 0; }
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #fff;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #c3a279;
+            border-radius: 2px;
+        }
+
+        .about-us {
+            background: rgba(8, 16, 20, 0.9);
+        }
+        
+        .about-us p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+
+        .team {
+             background: #03080a;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(195, 162, 121, 0.2);
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #c3a279;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .team-member h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .team-member p {
+            font-size: 1rem;
+            color: #c3a279;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #777;
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #333;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block; 
+            }
+
+            .navigation {
+                position: fixed;
+                top: 0;
+                right: -100%; 
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(26, 26, 26, 0.98); 
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.5s ease-in-out;
+            }
+
+            .navigation.active {
+                right: 0; 
+            }
+            
+            .navigation a {
+                margin: 20px 0;
+                font-size: 24px;
+            }
+
+            .hamburger.toggle .bar1 {
+                transform: rotate(-45deg) translate(-7px, 7px);
+            }
+            .hamburger.toggle .bar2 {
+                opacity: 0;
+            }
+            .hamburger.toggle .bar3 {
+                transform: rotate(45deg) translate(-7px, -7px);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <a href="#" class="logo"><img src="3logote.png" alt="GaTahu Logo"></a>
+        <nav class="navigation">
+            <a href="menu.html">Menu</a>
+            <a href="tentang.html" class="active">Tentang Kami</a>
+            <a href="tkontak.html">Kontak</a>
+            <a href="game.html">Game</a>
+        </nav>
+        <div class="hamburger">
+            <div class="bar1"></div>
+            <div class="bar2"></div>
+            <div class="bar3"></div>
+        </div>
+    </header>
+
+    <div class="topwrap1">
+        <div class="plane"></div>
+        <div class="plane2"></div>
+
+        <div class="overlay-text">
+            <h1>Tim GaTahu</h1>
+            <p>Menuju tak terbatas dan mengetahuinya</p>
+        </div>
+        
+        <img src="1tbg.png" alt="Tim 1" class="falling-photo photo1">
+        <img src="2tbg.png" alt="Tim 2" class="falling-photo photo2">
+        <img src="3tbg.png" alt="Tim 3" class="falling-photo photo3">
+        <img src="4tbg.png" alt="Tim 4" class="falling-photo photo4">
+    </div>
+
+    <section class="about-us animate-on-scroll">
+        <div class="container">
+            <h2>Tentang Tim Kami</h2>
+            <p>Kami adalah Tim GaTahu, sebuah kelompok yang bersemangat dalam menciptakan solusi digital yang inovatif dan kreatif. Meskipun nama kami "GaTahu", kami selalu berusaha untuk mencari tahu, belajar, dan memberikan yang terbaik dalam setiap proyek yang kami kerjakan. Misi kami adalah mengubah ketidaktahuan menjadi peluang untuk inovasi.</p>
+        </div>
+    </section>
+
+    <section class="team animate-on-scroll">
+        <div class="container">
+            <h2>Struktur Tim</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="1gw.jpeg" alt="Anggota Tim 1">
+                    <h3>Muhammad Chandra Maulana</h3>
+                    <p>Project Lead</p>
+                </div>
+                <div class="team-member">
+                    <img src="1raa.jpeg" alt="Anggota Tim 2">
+                    <h3>Rafi Abiyyu Ardhiyansyah</h3>
+                    <p>Lead Designer</p>
+                </div>
+                <div class="team-member">
+                    <img src="1mrn.jpeg" alt="Anggota Tim 3">
+                    <h3>Muhammad Raditya Nugraha</h3>
+                    <p>Lead Developer</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://placehold.co/150x150/E67E22/FFFFFF?text=MPB" alt="Anggota Tim 4">
+                    <h3>Maria Palan Boli</h3>
+                    <p>Marketing Specialist</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="animate-on-scroll">
+        <p>&copy; 2025 Tim GaTahu.</p>
+    </footer>
+
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.navigation');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('toggle');
+            navMenu.classList.toggle('active');
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+        animatedElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
+

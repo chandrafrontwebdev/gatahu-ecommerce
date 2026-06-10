@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <style>
+       
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500&display=swap');
+        @import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800&display=swap');
+
+        :root {
+            --bg-color: #1a1a1a; 
+            --card-bg-color: #2b2b2b; 
+            --text-color: #f5f5f5;
+            --primary-color: #c5a47e; 
+            --border-color: #444; 
+            --font-heading: 'Playfair Display', serif; 
+            --font-body: 'Montserrat', sans-serif;
+            --success-color: #28a745;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+    
+        body { 
+            font-family: var(--font-body); 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            padding-top: 80px; 
+            padding-bottom: 120px; 
+            opacity: 0; 
+            transition: opacity 0.5s ease-in-out;
+        }
+        body.fade-in {
+            opacity: 1; 
+        }
+        
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); color: var(--primary-color); }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+
+        /* === GAYA HEADER RESPONSIVE === */
+        header { 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; 
+            padding: 20px 5%; 
+            background: #1a1a1a; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            z-index: 1001; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+        }
+
+        .logo { 
+            height: 40px; 
+            width: auto; 
+        }
+
+        .navigation a { 
+            position: relative; 
+            font-size: 18px; 
+            color: #fff; 
+            text-decoration: none; 
+            font-weight: 500; 
+            margin-left: 40px; 
+            font-family: 'Poppins', sans-serif; 
+            transition: color 0.3s;
+        }
+
+        .navigation a:hover { 
+            color: var(--primary-color); 
+        }
+
+        .navigation a::after { 
+            content: ''; 
+            position: absolute; 
+            left: 0; 
+            bottom: -6px; 
+            width: 100%; 
+            height: 3px; 
+            background: var(--primary-color); 
+            border-radius: 5px; 
+            transform-origin: right; 
+            transform: scaleX(0); 
+            transition: transform .5s; 
+        }
+        
+        .navigation a:hover::after, .navigation a.active::after { transform-origin: left; transform: scaleX(1); }
+        .hamburger { display: none; cursor: pointer; z-index: 1002; }
+        .hamburger div { width: 30px; height: 3px; background-color: white; margin: 6px 0; transition: 0.4s; }
+        
+
+        .customer-details { max-width: 800px; margin: 40px auto 60px auto; }
+        .form-group { position: relative; margin-bottom: 30px; }
+        .input-field { width: 100%; padding: 12px 0; font-family: var(--font-body); font-size: 1.1em; color: var(--text-color); background-color: transparent; border: none; border-bottom: 2px solid var(--border-color); outline: none; transition: border-color 0.3s ease; }
+        .input-label { position: absolute; top: 12px; left: 0; font-size: 1.1em; color: #888; pointer-events: none; transition: all 0.3s ease; }
+        .input-field:focus + .input-label, .input-field:valid + .input-label, .input-field.filled + .input-label { top: -18px; font-size: 0.9em; color: var(--primary-color); }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        
+
+        .drink-grid {
+            display: flex;
+            justify-content: center;
+        }
+
+        .drink-grid .product-card {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 2.5em; margin-bottom: 20px; text-align: center; }
+        .product-card { background-color: var(--card-bg-color); border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); display: flex; flex-direction: column; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-content h3 { font-size: 1.3em; font-weight: 600; margin-bottom: 10px; color: var(--text-color); font-family: var(--font-body); }
+        .card-content .price { font-size: 1.2em; font-weight: 700; color: var(--primary-color); margin-bottom: 15px; }
+        .quantity-selector { display: flex; align-items: center; margin-top: auto; }
+        .quantity-selector button { background-color: var(--primary-color); color: var(--bg-color); font-weight: bold; border: none; width: 35px; height: 35px; font-size: 1.5em; border-radius: 50%; cursor: pointer; transition: background-color 0.2s; }
+        .quantity-selector input { width: 50px; text-align: center; font-size: 1.2em; font-weight: 600; border: none; background: transparent; color: var(--text-color); -moz-appearance: textfield; }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+        .order-footer { position: fixed; bottom: 0; left: 0; width: 100%; z-index: 1000; background-color: #111; border-top: 1px solid var(--border-color); color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 -4px 15px rgba(0,0,0,0.1); }
+        #orderButton { background-color: var(--primary-color); color: var(--bg-color); font-weight: bold; border: none; padding: 12px 25px; font-size: 1.1em; border-radius: 30px; cursor: pointer; transition: transform 0.2s; }
+        #orderButton:hover { transform: scale(1.05); }
+
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
+        .modal-content { background-color: var(--card-bg-color); border: 1px solid var(--border-color); padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; text-align: center; position: relative; }
+        .close-button { color: #888; position: absolute; top: 10px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .qris-image { width: 80%; max-width: 250px; margin: 20px auto; border: 1px solid var(--border-color); padding: 5px; border-radius: 8px; background-color: white; }
+        #confirm-whatsapp-button { background-color: #25D366; color: white; font-weight: bold; padding: 12px 25px; border-radius: 30px; border: none; font-size: 1.1em; cursor: pointer; margin-top: 15px; }
+
+        .voucher-info {
+            font-size: 0.9em;
+            color: var(--success-color);
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .navigation { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background-color: rgba(26, 26, 26, 0.95); display: flex; flex-direction: column; justify-content: center; align-items: center; transition: right 0.5s ease-in-out; }
+            .navigation.active { right: 0; }
+            .navigation a { margin: 20px 0; font-size: 24px; }
+            .hamburger.toggle .bar1 { transform: rotate(-45deg) translate(-7px, 7px); }
+            .hamburger.toggle .bar2 { opacity: 0; }
+            .hamburger.toggle .bar3 { transform: rotate(45deg) translate(-7px, -7px); }
+        }
+    </style>
+</head>
+<body>
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <header>
+        <a href="index.html"><img src="2logomenu.png" alt="Logo GaTahu" class="logo"></a>
+        <nav class="navigation">
+            <a href="menu.html" class="active">Menu</a>
+            <a href="game.html">Game</a>
+            <a href="tentang.html">Tentang Kami</a>
+            <a href="tkontak.html">Kontak</a>
+        </nav>
+        <div class="hamburger">
+            <div class="bar1"></div>
+            <div class="bar2"></div>
+            <div class="bar3"></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="customer-details">
+            <h2 class="section-title">Data Pengiriman</h2>
+            <div class="form-group"> <input type="text" id="customer-name" class="input-field" required> <label for="customer-name" class="input-label">Nama Anda</label> </div>
+            <div class="form-group"> <textarea id="customer-address" class="input-field" required></textarea> <label for="customer-address" class="input-label">Alamat Lengkap Pengiriman</label> </div>
+        </div>
+        
+        <h2 class="section-title">Menu Utama</h2>
+        <div class="product-grid">
+            <div class="product-card"> <img src="1bakso.png" alt="Tahu Bakso Original"> <div class="card-content"> <h3>Tahu Bakso Original</h3> <p class="price">Rp 3.000</p> <div class="quantity-selector"> <button class="btn-minus" data-id="original">-</button> <input type="number" class="quantity-input" data-id="original" value="0" min="0"> <button class="btn-plus" data-id="original">+</button> </div> </div> </div>
+            <div class="product-card"> <img src="3keju.png" alt="Tahu Bakso Keju"> <div class="card-content"> <h3>Tahu Bakso Keju</h3> <p class="price">Rp 3.000</p> <div class="quantity-selector"> <button class="btn-minus" data-id="keju">-</button> <input type="number" class="quantity-input" data-id="keju" value="0" min="0"> <button class="btn-plus" data-id="keju">+</button> </div> </div> </div>
+            <div class="product-card"> <img src="2bakso.png" alt="Tahu Bakso Cabe"> <div class="card-content"> <h3>Tahu Bakso Cabe</h3> <p class="price">Rp 3.000</p> <div class="quantity-selector"> <button class="btn-minus" data-id="cabe">-</button> <input type="number" class="quantity-input" data-id="cabe" value="0" min="0"> <button class="btn-plus" data-id="cabe">+</button> </div> </div> </div>
+            <div class="product-card"> <img src="4telur.png" alt="Tahu Bakso Puyuh"> <div class="card-content"> <h3>Tahu Bakso Telur Puyuh</h3> <p class="price">Rp 3.000</p> <div class="quantity-selector"> <button class="btn-minus" data-id="puyuh">-</button> <input type="number" class="quantity-input" data-id="puyuh" value="0" min="0"> <button class="btn-plus" data-id="puyuh">+</button> </div> </div> </div>
+        </div>
+        
+        <br><br>
+        <h2 class="section-title">Minuman</h2>
+        <div class="product-grid drink-grid">
+            <div class="product-card"> <img src="1air.png" alt="Air Putih"> <div class="card-content"> <h3>Air Putih</h3> <p class="price">Rp 3.000</p> <div class="quantity-selector"> <button class="btn-minus" data-id="air_putih">-</button> <input type="number" class="quantity-input" data-id="air_putih" value="0" min="0"> <button class="btn-plus" data-id="air_putih">+</button> </div> </div> </div>
+        </div>
+    </main>
+    
+    <footer class="order-footer">
+        <div class="total-price-container"> Total Harga: <span id="total-price">Rp 0</span> </div>
+        <button id="orderButton">Lanjutkan ke Pembayaran ❯</button>
+    </footer>
+
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Selesaikan Pembayaran</h2>
+            <p>Total yang harus dibayar:</p>
+            <h3 id="modal-total-price" style="font-size: 2em;">Rp 0</h3>
+            <p id="modal-voucher-info" class="voucher-info" style="display: none;">Voucher Rp 2.000 telah digunakan!</p>
+            <img src="https://placehold.co/300x300/f5f5f5/1a1a1a?text=Gambar+QRIS" alt="Kode QRIS Pembayaran" class="qris-image">
+            <div class="payment-instructions"> <strong>Langkah Pembayaran:</strong> <ul> <li>Buka aplikasi M-Banking atau E-Wallet Anda.</li> <li>Scan QR code di atas dan pastikan nominal sesuai.</li> <li>Lakukan pembayaran dan **screenshot** bukti transfer.</li> <li>Klik tombol konfirmasi di bawah ini.</li> </ul> </div>
+            <button id="confirm-whatsapp-button">✓ Konfirmasi Pembayaran via WhatsApp</button>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        const loader = document.getElementById('loader');
+        window.addEventListener('load', () => {
+            loader.classList.add('hidden');
+            document.body.classList.add('fade-in');
+        });
+
+        document.querySelectorAll('.navigation a, .logo a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const destination = this.href;
+               
+                if (destination !== window.location.href) {
+                    e.preventDefault();
+                    document.body.classList.remove('fade-in'); 
+                    setTimeout(() => {
+                        window.location.href = destination;
+                    }, 500); 
+                }
+            });
+        });
+
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.navigation');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('toggle');
+            navMenu.classList.toggle('active');
+        });
+
+        const yourWhatsAppNumber = '6285179705987';
+        const VOUCHER_AMOUNT = 2000;
+        let hasVoucher = localStorage.getItem('voucherTahu') === 'true';
+
+        const products = [
+            { id: 'original', name: 'Tahu Bakso Original', price: 3000 },
+            { id: 'keju', name: 'Tahu Bakso Keju', price: 3000 },
+            { id: 'cabe', name: 'Tahu Bakso Cabe', price: 3000 },
+            { id: 'puyuh', name: 'Tahu Bakso Telur Puyuh', price: 3000 },
+            { id: 'air_putih', name: 'Air Putih', price: 3000 }
+        ];
+
+        const quantityInputs = document.querySelectorAll('.quantity-input');
+        const totalPriceEl = document.getElementById('total-price');
+        const totalPriceContainer = document.querySelector('.total-price-container');
+        const modal = document.getElementById('payment-modal');
+        const modalTotalPriceEl = document.getElementById('modal-total-price');
+        const modalVoucherInfo = document.getElementById('modal-voucher-info');
+        const openModalButton = document.getElementById('orderButton');
+        const closeModalButton = document.querySelector('.close-button');
+        const confirmButton = document.getElementById('confirm-whatsapp-button');
+        
+        document.querySelectorAll('.input-field').forEach(input => {
+            if(input.value.trim() !== ''){ input.classList.add('filled'); }
+            input.addEventListener('input', () => {
+                if(input.value.trim() !== ''){ input.classList.add('filled'); }
+                else { input.classList.remove('filled'); }
+            });
+        });
+    
+        function updateTotal() {
+            let totalCost = 0;
+            quantityInputs.forEach(input => {
+                const product = products.find(p => p.id === input.dataset.id);
+                const quantity = parseInt(input.value);
+                if (product && quantity > 0) {
+                    totalCost += product.price * quantity;
+                }
+            });
+
+            let finalCost = totalCost;
+            if (hasVoucher && totalCost > 0) {
+                finalCost = Math.max(0, totalCost - VOUCHER_AMOUNT);
+                totalPriceContainer.innerHTML = `Total Harga: <span id="total-price">Rp ${finalCost.toLocaleString('id-ID')}</span>
+                <div class="voucher-info">Voucher Rp 2.000 diterapkan!</div>`;
+                modalVoucherInfo.style.display = 'block';
+            } else {
+                 totalPriceContainer.innerHTML = `Total Harga: <span id="total-price">Rp ${totalCost.toLocaleString('id-ID')}</span>`;
+                 modalVoucherInfo.style.display = 'none';
+            }
+
+            modalTotalPriceEl.textContent = `Rp ${finalCost.toLocaleString('id-ID')}`;
+            return { totalCost, finalCost };
+        }
+        
+        document.querySelectorAll('.product-grid').forEach(container => {
+            container.addEventListener('click', (e) => {
+                const target = e.target;
+                const id = target.dataset.id;
+                if (!id) return;
+                const input = document.querySelector(`.quantity-input[data-id="${id}"]`);
+                if (!input) return;
+                let currentValue = parseInt(input.value);
+                if (target.classList.contains('btn-plus')) { input.value = currentValue + 1; }
+                else if (target.classList.contains('btn-minus')) { if (currentValue > 0) { input.value = currentValue - 1; } }
+                updateTotal();
+            });
+        });
+
+        quantityInputs.forEach(input => input.addEventListener('input', updateTotal));
+
+        openModalButton.addEventListener('click', () => {
+            const customerName = document.getElementById('customer-name').value;
+            const customerAddress = document.getElementById('customer-address').value;
+            const { totalCost } = updateTotal();
+
+            if (!customerName.trim() || !customerAddress.trim()) { alert('Mohon lengkapi Nama dan Alamat Pengiriman Anda terlebih dahulu.'); return; }
+            if (totalCost === 0) { alert('Anda belum memilih item pesanan.'); return; }
+            
+            if (hasVoucher) {
+                localStorage.removeItem('voucherTahu');
+            }
+            
+            modal.style.display = 'flex';
+        });
+
+        closeModalButton.addEventListener('click', () => { modal.style.display = 'none'; });
+        window.addEventListener('click', (e) => { if (e.target == modal) { modal.style.display = 'none'; } });
+
+        confirmButton.addEventListener('click', () => {
+            const customerName = document.getElementById('customer-name').value;
+            const customerAddress = document.getElementById('customer-address').value;
+            
+            let message = "Halo *GaTahu*, saya ingin konfirmasi pesanan:\n\n";
+            message += `*Nama Pemesan:*\n${customerName}\n\n`;
+            message += `*Alamat Pengiriman:*\n${customerAddress}\n\n`;
+            message += `-----------------------\n*Detail Pesanan:*\n`;
+            
+            const { totalCost, finalCost } = updateTotal();
+            products.forEach(product => {
+                const input = document.querySelector(`.quantity-input[data-id="${product.id}"]`);
+                const quantity = parseInt(input.value);
+                if (input && quantity > 0) {
+                    message += `▪️ ${product.name}: *${quantity} pcs*\n`;
+                }
+            });
+            
+            message += `\n-----------------------\n`;
+            if (hasVoucher && totalCost > 0) {
+                 message += `*SUBTOTAL: Rp ${totalCost.toLocaleString('id-ID')}*\n`;
+                 message += `*VOUCHER: - Rp ${VOUCHER_AMOUNT.toLocaleString('id-ID')}*\\n`;
+                 message += `*TOTAL AKHIR: Rp ${finalCost.toLocaleString('id-ID')}*\\n\\n`;
+            } else {
+                 message += `*TOTAL PESANAN: Rp ${totalCost.toLocaleString('id-ID')}*\\n\\n`;
+            }
+            message += `Pembayaran sudah dilakukan via QRIS. Berikut saya lampirkan bukti pembayarannya.`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${6285179705987}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+
+            hasVoucher = false; 
+            updateTotal();
+        });
+
+        updateTotal(); 
+    });
+</script>
+</body>
+</html>
+

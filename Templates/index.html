@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GaTahu, Sstttt Jangan Dikasih Tahu</title>
+    <link rel="stylesheet" href="tystle.css">
+</head>
+<body class="landing-page-body"> <div class="falling-tahus-container"></div>
+
+    <div class="landing-container">
+        <div class="landing-box">
+            <div class="landing-content">
+                <img src="1logo.png" alt="Logo GaTahu" class="landing-logo">
+                <h1>GaTahu</h1>
+                <p>Sssttt, Jangan Dikasih Tahu.</p>
+                
+                <div class="landing-nav">
+                    <a href="menu.html" class="btn-main">LIHAT MENU</a>
+                    <div class="other-links">
+                        <a href="tentang.html">Tentang Kami</a>
+                        <span>&bull;</span>
+                        <a href="tkontak.html">Kontak</a>
+                        <a href="game.html">Game</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const links = document.querySelectorAll('.landing-nav a');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const destination = this.href;
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => {
+                        window.location.href = destination;
+                    }, 500);
+                });
+            });
+
+            const fallingTahusContainer = document.querySelector('.falling-tahus-container');
+            if (fallingTahusContainer) {
+                const numberOfTahus = 20;
+                const tahuEmojis = ['🧀', '🌶️', '🥚', '🥟'];
+
+                function createFallingTahu() {
+                    const tahu = document.createElement('div');
+                    tahu.classList.add('falling-tahu');
+                    const randomEmoji = tahuEmojis[Math.floor(Math.random() * tahuEmojis.length)];
+                    tahu.textContent = randomEmoji;
+                    const startPosition = Math.random() * 100;
+                    const animationDuration = Math.random() * 8 + 5;
+                    const delay = Math.random() * 5;
+                    const size = Math.random() * 20 + 15;
+                    tahu.style.left = `${startPosition}vw`;
+                    tahu.style.animationDuration = `${animationDuration}s`;
+                    tahu.style.animationDelay = `${delay}s`;
+                    tahu.style.fontSize = `${size}px`;
+                    tahu.style.opacity = Math.random() * 0.5 + 0.3;
+                    fallingTahusContainer.appendChild(tahu);
+                    tahu.addEventListener('animationend', () => {
+                        tahu.remove();
+                        createFallingTahu();
+                    });
+                }
+                for (let i = 0; i < numberOfTahus; i++) {
+                    createFallingTahu();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
